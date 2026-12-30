@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColorCollection;
-import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
+import harou.netherite_shulkers.block.entity.NetheriteShulkerBoxBlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -16,7 +16,7 @@ import net.minecraft.world.level.material.PushReaction;
 public class ModBlocks {
 	public static void initialize() {}
 	
-	private static final BlockBehaviour.StatePredicate SHULKER_BOX_SUFFOCATES_PREDICATE = (state, world, pos) -> world.getBlockEntity(pos) instanceof ShulkerBoxBlockEntity shulkerBoxBlockEntity
+	private static final BlockBehaviour.StatePredicate SHULKER_BOX_SUFFOCATES_PREDICATE = (state, world, pos) -> world.getBlockEntity(pos) instanceof NetheriteShulkerBoxBlockEntity shulkerBoxBlockEntity
 		? shulkerBoxBlockEntity.isClosed()
 		: true;
 	
