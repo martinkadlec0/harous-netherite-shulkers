@@ -6,11 +6,9 @@ import harou.netherite_shulkers.item.ModItems;
 import harou.netherite_shulkers.item.NetheriteShulkerBoxItem;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
-import net.minecraft.core.dispenser.ShulkerBoxDispenseBehavior;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DispenserBlock;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -44,13 +42,6 @@ public class HarousNetheriteShulkers implements ModInitializer {
 				);
 			}
 		});
-
-		// Register dispenser behavior for Netherite Shulker Boxes (same as vanilla shulker boxes)
-		ShulkerBoxDispenseBehavior shulkerBehavior = new ShulkerBoxDispenseBehavior();
-		DispenserBlock.registerBehavior(ModItems.NETHERITE_SHULKER_BOX, shulkerBehavior);
-		for (DyeColor color : DyeColor.values()) {
-			DispenserBlock.registerBehavior(NetheriteShulkerBoxItem.get(color), shulkerBehavior);
-		}
 
 		LOGGER.info("Harou's Netherite Shulkers mod initialized!");
 	}

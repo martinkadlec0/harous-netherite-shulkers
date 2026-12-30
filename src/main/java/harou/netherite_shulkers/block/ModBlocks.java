@@ -27,7 +27,7 @@ public class ModBlocks {
 		ModBlockItemIds.DYED_NETHERITE_SHULKER_BOX,
 		ModBlocks::register,
 		NetheriteShulkerBoxBlock::new,
-		color -> createNetheriteShulkerBoxSettings(color == DyeColor.PURPLE ? MapColor.TERRACOTTA_PURPLE : color.getMapColor())
+		color -> createNetheriteShulkerBoxSettings(color == DyeColor.PURPLE ? MapColor.TERRACOTTA_PURPLE : MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
 	);
 
 		private static BlockBehaviour.Properties createNetheriteShulkerBoxSettings(MapColor mapColor) {

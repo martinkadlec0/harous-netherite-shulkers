@@ -1,6 +1,7 @@
 package harou.netherite_shulkers.item;
 
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
@@ -14,6 +15,8 @@ public class NetheriteShulkerBoxItem extends BlockItem {
 			.fireResistant()
 			.stacksTo(1)
 			.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
+			// Dispensers place it as a block, like vanilla shulker boxes
+			.dispensed(DispenseBehaviorIds.SHULKER_BOX)
 		);
 	}
 

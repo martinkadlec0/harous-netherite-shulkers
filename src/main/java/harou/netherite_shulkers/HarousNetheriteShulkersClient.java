@@ -8,8 +8,11 @@ import harou.netherite_shulkers.block.entity.NetheriteShulkerBoxRenderer;
 import harou.netherite_shulkers.item.NetheriteShulkerBoxSpecialRenderer;
 import net.fabricmc.api.ClientModInitializer;
 // import net.fabricmc.fabric.api.client.rendering.v1.SpecialBlockRendererRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.resources.Identifier;
 
 public class HarousNetheriteShulkersClient implements ClientModInitializer {
@@ -17,6 +20,7 @@ public class HarousNetheriteShulkersClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		// Register block entity renderer
 		BlockEntityRenderers.register(
+			(WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
 			ModBlockEntities.NETHERITE_SHULKER_BOX,
 			NetheriteShulkerBoxRenderer::new
 		);
@@ -47,7 +51,8 @@ public class HarousNetheriteShulkersClient implements ClientModInitializer {
 	 */
 	private void registerSpecialModelRenderers() {
 		// assets/item -> model.model.type
-		SpecialModelRenderers.ID_MAPPER.put(
+		Registry.register(
+			BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
 			Identifier.fromNamespaceAndPath(HarousNetheriteShulkers.MOD_ID, "netherite_shulker_box"),
 			NetheriteShulkerBoxSpecialRenderer.Unbaked.MAP_CODEC
 		);

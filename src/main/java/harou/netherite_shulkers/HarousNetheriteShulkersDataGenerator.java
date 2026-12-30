@@ -23,7 +23,7 @@ public class HarousNetheriteShulkersDataGenerator implements DataGeneratorEntryp
 	}
 
 	@Override
-	public void buildRegistry(RegistrySetBuilder registryBuilder) {
+	public void buildReloadableRegistry(RegistrySetBuilder registryBuilder) {
 		registryBuilder.add(ItemStorage.Definition.REGISTRY_KEY, EasyShulkerBoxesGenerator.ITEM_STORAGE_DEFINITIONS);
 	}
 }
